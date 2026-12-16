@@ -5,7 +5,7 @@ import json
 import urllib.request
 
 DEFAULT_BASE_URL = "http://localhost:11434"
-DEFAULT_MODEL = "llama3.1:8b"
+DEFAULT_MODEL = "qwen3.5:9b"
 
 SYSTEM_PROMPT = (
     "Você é o assistente Maya ArchiTools dentro do IngeTrazo. "
