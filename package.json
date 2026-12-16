@@ -1,0 +1,1 @@
+{"description":"Painel Admin + IA Meta local e offline para o fluxo SketchUp","devDependencies":{"typescript":"^5.6.0","vitest":"^2.1.0"},"license":"MIT","name":"architools-admin-ai","private":false,"scripts":{"build":"tsc -p tsconfig.json","check":"tsc --noEmit","test":"vitest run"},"version":"0.1.0"}
