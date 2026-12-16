@@ -1,0 +1,23 @@
+# Ficha para o catálogo de extensões do IngeTrazo.
+# Publicar por PR em ingelibre/ingetrazo-extensions, pasta extensions/.
+# Preencher sha256 com o hash do pacote da tag v0.1.0 antes de enviar.
+id = "maya_architools"
+version = "0.1.0"
+author = "By LiP Maya"
+author_url = "https://github.com/liphumanaprojetos-tech"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/liphumanaprojetos-tech/MayaArchitoolsStudio_Com_MuseAI"
+download = "https://github.com/liphumanaprojetos-tech/MayaArchitoolsStudio_Com_MuseAI/releases/download/v0.1.0/maya_architools-0.1.0.zip"
+sha256 = "0000000000000000000000000000000000000000000000000000000000000000"
+ingetrazo = "0.5.7"
+tags = ["architecture", "bim", "productivity"]
+
+[name]
+es = "Maya ArchiTools"
+en = "Maya ArchiTools"
+pt = "Maya ArchiTools"
+
+[summary]
+es = "Panel de arquitectura con IA local (Meta, sin conexión) para IngeTrazo."
+en = "Architecture panel with local Meta AI (offline) for IngeTrazo."
+pt = "Painel de arquitetura com IA Meta local e offline para o IngeTrazo."

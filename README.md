@@ -1,57 +1,47 @@
 # MayaArchitoolsStudio_Com_MuseAI
 
-Painel de administração + IA local (Meta, offline e gratuita) para o fluxo de arquitetura no SketchUp — inspirado na arquitetura do REA (Reverse Engineer Anything), mas construído do zero para este projeto.
+Painel Admin + IA Meta local e offline para o fluxo de arquitetura no SketchUp — a IA chama ferramentas, lê a evidência e só então responde ou executa.
 
-**Ideia central (o "truque" do REA):** a IA não adivinha. Ela chama ferramentas locais, lê a evidência que volta e só então responde ou executa. Tudo roda no PC do usuário; nada vai para a nuvem.
+## Agora: Maya ArchiTools para IngeTrazo
 
-## Arquitetura
+O projeto virou uma **extensão original para o [IngeTrazo](https://github.com/ingelibre/ingetrazo)** — modelador 3D livre e open source (Python, GPL-3.0-or-later), que abre arquivos `.skp` e já tem BIM/IFC, sistema de extensões com catálogo público e assistente de IA nativo.
+
+É a adaptação da versão **ArchiTools v8.0.2** para esse ambiente, feita do zero em Python, usando só a API pública de plugins do IngeTrazo (API 2). Nada de código do ArchiTools original, nada de licença para desbloquear — o IngeTrazo já é livre.
+
+## O que tem aqui
 
 ```
-┌─────────────────┐     HTTP local      ┌──────────────────────┐
-│  SketchUp (Ruby)│ ◄────────────────► │  Servidor local (TS) │
-│  Painel Admin   │   ferramentas       │  • tools do modelo   │
-│  (HTML / CEF)   │                     │  • bridge Ollama     │
-└─────────────────┘                     │  • skills / prompts  │
-                                        └──────────┬───────────┘
-                                                   │ llama.cpp / Ollama
-                                        ┌──────────▼───────────┐
-                                        │  Modelo Meta local   │
-                                        │  (Llama, offline)    │
-                                        └──────────────────────┘
+extensions/maya_architools/
+├── __init__.py          setup(app): painel "Maya" + ferramenta de paredes
+├── panel.py             aba Qt na bandeja lateral
+├── ai/local_llama.py    modelo Meta local (Ollama, localhost, sem chave)
+└── modules/             os módulos da v8.0.2, adaptados
+    ├── walls.py         primeiro ciclo: listar paredes + somar áreas
+    ├── streets.py       ruas, calçadas e arborização
+    ├── terrain.py       terreno (usa scene.terrain do IngeTrazo)
+    ├── roofs.py         telhados (madeira, aço, esqueleto, telhas)
+    ├── facades.py       fachadas e pele de vidro (trava do ripado)
+    ├── access.py        rampas, guardrails, portões
+    ├── hydro.py         água quente, registros, louças
+    ├── paint.py         catálogo de cores e materiais
+    └── electrical.py    elétrica e iluminação
+docs/adaptacao-ingetrazo.md   mapa completo Ruby → Python
+catalog/maya_architools.toml  ficha para o catálogo de extensões
+tests/                        testes (pytest, sem IngeTrazo)
+legacy/sketchup-admin/        a versão anterior (SketchUp/Ruby/TS)
 ```
 
-## Estrutura
+## Instalar
 
-| Pasta | O quê |
-|---|---|
-| `.agents/skills/architools-admin-ai/` | Skill do agente: fluxo obrigatório observar → ferramenta → evidência → responder |
-| `src/server/` | Servidor local (TypeScript): catálogo de ferramentas, sessão, evidência |
-| `src/bridge/ollama/` | Adaptador do modelo Meta local (Ollama / llama.cpp) |
-| `src/sketchup/` | Loader Ruby + comandos do plugin SketchUp |
-| `src/ui/` | Painel Admin em HTML (CEF) |
-| `docs/` | Guias: instalação, primeiro ciclo, ferramentas |
-| `scripts/` | Setup, build, auditoria |
-| `tests/` | Testes das ferramentas (sem SketchUp) |
-| `examples/` | Primeiro ciclo: listar paredes e somar áreas |
+Extensions ▸ Open plugins folder → copie a pasta `extensions/maya_architools/` para lá → reinicie o IngeTrazo.
 
-## Primeiro ciclo (para aprender o padrão)
-
-> "Liste todas as paredes do modelo e me diga a área total."
-
-1. A IA chama `model.list_walls`.
-2. O servidor executa no SketchUp e devolve a lista com evidência.
-3. A IA soma, responde com o número **e** a evidência — sem inventar.
-
-## Desenvolvimento
+## Desenvolver
 
 ```bash
-npm ci
-npm run build
-npm test
+python -m pytest tests/
+python -m py_compile extensions/maya_architools/**/*.py
 ```
-
-Trabalho acontece aqui no GitHub. Só leve para o PC quando o produto estiver lapidado.
 
 ## Licença
 
-MIT. Este projeto é original; não contém código do REA nem do ArchiTools original.
+GPL-3.0-or-later (mesma do IngeTrazo).
